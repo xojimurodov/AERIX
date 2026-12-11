@@ -23,6 +23,7 @@ AERIX — голосовой ассистент, который работает
 | Текст сообщений Telegram | Только если вы просите прочитать или отправить сообщения | Telegram; прочитанный текст может уйти в ИИ, чтобы ответить вам |
 | Случайный номер устройства и номер версии | При каждом запросе к серверу AERIX | Сервер AERIX (Cloudflare), для дневного лимита |
 | Проверка обновлений | При запуске и раз в день | GitHub |
+| Загрузка голоса (один раз, около 300 МБ; ваши данные не передаются) | При первом ответе | python.org, pytorch.org, pypi.org, silero.ai |
 
 Если вы указали собственный ключ Groq, запросы идут в Groq напрямую, минуя сервер AERIX.
 
@@ -43,7 +44,7 @@ AERIX — голосовой ассистент, который работает
 - **Ключи** (Groq, Telegram api_hash) тоже зашифрованы.
 - **Вход в Telegram.** Файл сессии хранится в папке AERIX и никуда не передаётся. Он даёт доступ к вашему аккаунту, поэтому не пересылайте эту папку никому.
 - **Журнал работы** в обычной версии записывает только события («получена фраза», «открыто приложение») без того, что вы сказали, без имён и путей к файлам.
-- **Голос AERIX** синтезируется прямо на компьютере, без интернета.
+- **Голос AERIX** синтезируется прямо на компьютере, без интернета. Голос Ксении — модель [Silero](https://github.com/snakers4/silero-models) (лицензия CC BY-NC-SA 4.0); AERIX скачивает её с официального сайта и проверяет каждый файл.
 
 Папки с данными: `%AppData%\AERIX` и `%LocalAppData%\AERIX`.
 
@@ -72,7 +73,7 @@ AERIX — голосовой ассистент, который работает
 - AERIX listens to the microphone all the time, but **checks whether it was called on your PC**. Audio leaves the PC only after you say "AERIX", press the microphone button or hotkey, or keep talking within a few seconds of its answer.
 - Your request (a short recording or text), the last few turns of the conversation and the facts AERIX remembers about you are sent to the AI (Groq; Google Gemini as a backup) through the AERIX server. A screenshot or the clipboard text is sent only when you ask about them. **The AERIX server does not store audio, requests or answers.** With your own Groq key, requests go to Groq directly.
 - For the free daily limit the server keeps only a random device ID (not linked to your identity), a hash of the IP address with the date (never the address itself) and request counts. Counts older than two days are deleted daily.
-- Conversation history, remembered facts and keys are stored only on your PC, encrypted with Windows DPAPI. The Telegram session stays on your PC. The log in release builds contains no speech, names or file paths. Speech synthesis runs offline.
+- Conversation history, remembered facts and keys are stored only on your PC, encrypted with Windows DPAPI. The Telegram session stays on your PC. The log in release builds contains no speech, names or file paths. Speech synthesis runs offline: the voice (Xenia, a [Silero](https://github.com/snakers4/silero-models) model, CC BY-NC-SA 4.0) and its runtime are downloaded once from python.org, pytorch.org, pypi.org and silero.ai, each file checked against its checksum.
 - No data is sold, used for ads or for tracking.
 - To delete: History → Clear; "AERIX, forget everything"; Settings → Log out of Telegram; uninstall AERIX and delete `%AppData%\AERIX` and `%LocalAppData%\AERIX`.
 - Questions: [Issues](https://github.com/xojimurodov/AERIX/issues).
